@@ -1,18 +1,20 @@
 #include <Arduino.h>
+#include <CAN.h>
 
-// put function declarations here:
-int myFunction(int, int);
+const unsigned long SERIAL_BAUD = 115200;
+
+const int CAN_RX_PIN = 26;
+const int CAN_TX_PIN = 27;
 
 void setup() {
-  // put your setup code here, to run once:
-  int result = myFunction(2, 3);
+  Serial.begin(SERIAL_BAUD);
+  CAN.setPins(CAN_RX_PIN, CAN_TX_PIN);
+  // start the CAN bus at 250 kbps
+  if (!CAN.begin(500E3)) {
+    while (1);
+  }
 }
 
 void loop() {
-  // put your main code here, to run repeatedly:
-}
 
-// put function definitions here:
-int myFunction(int x, int y) {
-  return x + y;
 }
